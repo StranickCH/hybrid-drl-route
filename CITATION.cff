@@ -1,7 +1,9 @@
 cff-version: 1.2.0
 message: "If you use this code, please cite the paper and this software."
 title: "Code for \"Deep Reinforcement Learning for Maritime Route Optimization on AIS-ERA5 Cost Maps with Navigability Constraints\""
-version: 2.0.0
+version: 2.3.0
+doi: 10.5281/zenodo.23719587
+date-released: 2026-12-10
 repository-code: "https://github.com/StranickCH/hybrid-drl-route"
 license: MIT
 authors:

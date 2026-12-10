@@ -3,7 +3,8 @@
 
 paper_results.zip  - LSTM model, scalers and metrics; PPO models (best checkpoints) and training
                      logs of all scenarios and ablation variants; raw evaluation results; SAC
-                     results; tables and figures.
+                     results; planner, continuous-action, reward-ablation, hyperparameter,
+                     learning-curve, timing and AIS-transit results; tables and figures.
 merged_data.zip    - (with --data) the merged AIS+ERA5 parquet files of all regions and the ERA5
                      files, i.e. everything needed to rerun the models without downloading the
                      ~60 GB of raw AIS data.
@@ -39,8 +40,16 @@ RESULTS = [
     # SAC
     "sac_results/*.csv", "sac_results/*.png", "sac_results/*.pdf",
     "sac_results/*/seed*.json", "sac_results/*/seed*_actor.pt",
+    # planners, continuous-action agents, reward ablation, hyperparameters, learning curves, time, AIS transits
+    "results/planners_compare/*",
+    "results/algos_compare/*.*", "results/algos_compare/*/*.json", "results/algos_compare/*/*.zip",
+    "results/algos_compare/*/*_monitor.monitor.csv", "results/algos_compare/*/*_best/evaluations.npz",
+    "results/drl_extra/summary_ablation.md", "results/drl_extra/ablation_episodes.csv",
+    "results/drl_extra/ablation/*/*.zip",
+    "results/hp_sensitivity/*.md", "results/hp_sensitivity/*.json",
+    "results/learning_curves/*", "results/robustness/*latency*", "results/human_baseline/*",
     # figures and tables of the paper
-    "results/figures/paper/*",
+    "results/figures/paper/*", "results/figure_data/*.npz",
 ]
 
 DATA = [

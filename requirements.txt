@@ -15,3 +15,4 @@ cdsapi>=0.7           # ERA5 from the Copernicus CDS
 urllib3>=1.26
 tqdm>=4.65
 global-land-mask>=1.0  # only for make_navigable_mask.py (navigable_mask.npy is in the repository)
+h5py>=3.8  # hourly ERA5 reader of Section 5.10

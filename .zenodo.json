@@ -1,8 +1,8 @@
 {
   "title": "Code and results for \"Deep Reinforcement Learning for Maritime Route Optimization on AIS-ERA5 Cost Maps with Navigability Constraints\"",
   "upload_type": "software",
-  "version": "2.0.0",
-  "description": "Python code and results for the paper. Six months of NOAA Marine Cadastre AIS data of the Houston Ship Channel (January-June 2024, cargo ships and tankers) are matched with ERA5 wind and wave reanalysis. An LSTM environment predictor (temporal split) is compared with persistence and tested with MC Dropout and on two other regions. A cost map of fuel, risk and time on a 60 x 80 grid with a navigability mask (GLOBE land mask and the AIS channel) is used to train PPO agents in a Gymnasium environment; they are compared with Dijkstra and A* in four scenarios (10 seeds x 1 million steps, 30 evaluation episodes per seed), with an ablation of the cost map and of the weather in the observation and a SAC-Discrete baseline under the same protocol (200,000 steps per seed).",
+  "version": "2.3.0",
+  "description": "Python code and results for the paper. Six months of NOAA Marine Cadastre AIS data of the Houston Ship Channel (January-June 2024, cargo ships and tankers) are matched with ERA5 wind and wave reanalysis. An LSTM environment predictor (temporal split) is compared with persistence and tested with MC Dropout and on two other regions. A cost map of fuel, risk and time on a 60 x 80 grid with a navigability mask (GLOBE land mask and the AIS channel) is used to train PPO agents in a Gymnasium environment; they are compared with Dijkstra and A* in four scenarios (10 seeds x 1 million steps, 30 evaluation episodes per seed), with an ablation of the cost map and of the weather in the observation and a SAC-Discrete baseline under the same protocol (200,000 steps per seed). Version 2.1.0 adds the Dijkstra route executed by the vessel model of the agent, agents with continuous actions (PPO, SAC, DDPG, TD3), a reward ablation, a hyperparameter sensitivity analysis, learning curves, computation times and a comparison with the real AIS transits of the channel. Version 2.2.0 adds DQN and Double DQN trained with the PPO budget (10^6 steps) as baselines from earlier ship-routing studies, and redraws all figures of the paper in one style from small exported data files. Version 2.3.0 adds Section 5.10: PPO agents trained on one Jan-Mar mean map or on random hourly ERA5 cost maps (January-April 2024) and evaluated on 120 held-out June departures with the map frozen at departure or updated every hour, against Dijkstra planned, executed, frozen and hourly re-planned routes (10 seeds x 30 episodes, paired references), with the trained models.",
   "creators": [
     {
       "name": "Danilov, Boris",
@@ -36,7 +36,9 @@
     "cost map",
     "navigability",
     "LSTM",
-    "Houston Ship Channel"
+    "Houston Ship Channel",
+    "time-varying cost map",
+    "generalization"
   ],
   "related_identifiers": [
     {

@@ -243,6 +243,51 @@ def table_and_fig_ablation():
     save(fig, "fig_ablation")
 
 
+def fig_algos():
+    """Seed means of PPO, SAC-Discrete and the continuous-action agents vs the planned and the executed
+    Dijkstra route (Fig. 14; needs planners_compare.py, algos_compare.py and sac_maritime_baseline.py)."""
+    from matplotlib.lines import Line2D
+    pl_f = Path(rx.RESULTS_DIR) / "planners_compare" / "planners.csv"
+    if not pl_f.exists():
+        print("fig_algos skipped: run planners_compare.py first"); return
+    pl = pd.read_csv(pl_f)
+    pl = pl[pl.method == "Dijkstra"].set_index("scenario")
+    names = ["PPO", "SAC-D", "PPO-cont", "SAC-cont", "DDPG", "TD3"]
+
+    def seeds(files):
+        return np.array([np.mean([e["path_cost"] for e in json.load(open(f))["episodes"]]) for f in files])
+    fig, axs = plt.subplots(1, len(SCEN), figsize=(13, 3.6))
+    for ax, sc in zip(axs, SCEN):
+        sd = sc.replace(" ", "_")
+        d = [seed_means(raw(sc)), seeds([Path(rx.ROOT) / "sac_results" / sd / f"seed{k}.json" for k in range(rx.N_SEEDS)])]
+        d += [seeds([Path(rx.RESULTS_DIR) / "algos_compare" / sd / f"{a}_seed{k}.json" for k in range(rx.N_SEEDS)])
+              for a in ["PPO-cont", "SAC-cont", "DDPG", "TD3"]]
+        plan, ex = pl.loc[sc, "planned_cost"], pl.loc[sc, "executed_cost"]
+        ax.boxplot(d, widths=0.55, showfliers=False, medianprops=dict(color="#222", lw=1.5),
+                   boxprops=dict(color="#666"), whiskerprops=dict(color="#666"), capprops=dict(color="#666"))
+        rng = np.random.default_rng(0)
+        for i, x in enumerate(d, 1):
+            ax.scatter(i + rng.uniform(-0.12, 0.12, len(x)), x, s=10, color="#1b9e77" if i <= 2 else "#7570b3",
+                       zorder=3, alpha=0.8)
+        ax.axhline(plan, color="#333", ls="--", lw=1)
+        ax.axhline(ex, color="#d95f02", ls=":", lw=1.5)
+        ax.set_xticks(range(1, 7)); ax.set_xticklabels(names, rotation=35, fontsize=8)
+        hi = np.percentile(np.concatenate(d), 97) + 0.08
+        ax.set_ylim(min(ex, min(x.min() for x in d)) - 0.05, hi); ax.set_title(sc, fontsize=10)
+        n_out = sum(int((x > hi).sum()) for x in d)
+        if n_out:
+            ax.text(0.02, 0.98, f"{n_out} seed above the axis", transform=ax.transAxes, fontsize=7, va="top")
+        ax.grid(axis="y", color="#e5e5e5", lw=0.6); ax.set_axisbelow(True)
+    axs[0].set_ylabel("Path-integrated cost per seed (cost·nm)")
+    h = [Line2D([], [], color="#333", ls="--", lw=1, label="Dijkstra, planned route"),
+         Line2D([], [], color="#d95f02", ls=":", lw=1.5, label="Dijkstra route sailed by the vessel model (executed)"),
+         Line2D([], [], marker="o", ls="", color="#1b9e77", ms=4, label="discrete actions (seed)"),
+         Line2D([], [], marker="o", ls="", color="#7570b3", ms=4, label="continuous actions (seed)")]
+    fig.legend(handles=h, loc="lower center", ncol=4, fontsize=8, frameon=False, bbox_to_anchor=(0.5, -0.02))
+    fig.tight_layout(rect=(0, 0.06, 1, 1))
+    save(fig, "fig_algos")
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     fig_cost_map()
@@ -250,3 +295,4 @@ if __name__ == "__main__":
     table_and_fig_scenarios()
     table_and_fig_ablation()
     fig_routes()
+    fig_algos()
